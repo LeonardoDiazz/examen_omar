@@ -26,7 +26,6 @@ public class MainController {
 
     private final PrestamoLlaveService service = new PrestamoLlaveService();
 
-    // Aquí se guarda el nombre original del registro encontrado o seleccionado.
     private String nombreOriginal;
 
     @FXML
@@ -34,7 +33,6 @@ public class MainController {
         cargarTurnos();
         actualizarLista();
 
-        // También se puede cargar un registro seleccionándolo en el ListView.
         lvRegistros.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
             if (newValue != null) {
                 cargarSeleccion(newValue);
@@ -66,7 +64,6 @@ public class MainController {
 
     @FXML
     public void buscar() {
-        // Método de ejemplo resuelto.
         PrestamoLlave registro = service.buscarPorNombreSolicitante(txtNombreSolicitante.getText());
 
         if (registro == null) {
@@ -77,8 +74,6 @@ public class MainController {
         txtNombreSolicitante.setText(registro.getNombreSolicitante());
         txtSalon.setText(registro.getSalon());
         cbTurno.setValue(registro.getTurno());
-
-        // Este valor es clave para UPDATE.
         nombreOriginal = registro.getNombreSolicitante();
     }
 
@@ -106,16 +101,10 @@ public class MainController {
             return;
         }
         actualizarLista();
-        limpiar();
     }
 
     @FXML
     public void limpiar() {
-        txtNombreSolicitante.clear();
-        txtSalon.clear();
-        cbTurno.setValue(null);
-        lvRegistros.getSelectionModel().clearSelection();
-        nombreOriginal = null;
     }
 
     private void actualizarLista() {
